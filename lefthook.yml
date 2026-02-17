@@ -1,0 +1,16 @@
+pre-commit:
+  commands:
+    fmt-check:
+      run: "RESULT=$(gofmt -l .); if [ -n \"$RESULT\" ]; then echo \"$RESULT\"; exit 1; fi"
+      fail_text: "Some files need formatting. Run: gofmt -w ."
+    vet:
+      run: go vet ./...
+    build:
+      run: go build ./...
+
+pre-push:
+  commands:
+    vet:
+      run: go vet ./...
+    build:
+      run: go build ./...
